@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>训练日报 · 2026-04-03 · Sherlock</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root{--bg:#f0f2f5;--card:#fff;--border:#e5e7eb;--text:#111827;--muted:#6b7280;--muted2:#9ca3af;
+  --blue:#2563eb;--green:#16a34a;--yellow:#d97706;--red:#dc2626;--purple:#7c3aed;--orange:#ea580c;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,'PingFang SC','Helvetica Neue',sans-serif;font-size:13px;}
+/* ── Dark Header ── */
+.dhd{background:#111827;color:#fff;padding:22px 32px;display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;}
+.ring-wrap{text-align:center;}
+.ring-nav{display:flex;gap:0;margin-top:8px;border-top:1px solid #374151;padding-top:6px;}
+.ring-nav-item{font-size:11px;font-weight:500;color:#6b7280;padding:0 12px;cursor:pointer;border-bottom:2px solid transparent;}
+.ring-nav-item.act{color:#3b82f6;border-bottom-color:#3b82f6;}
+/* ── Blue bar ── */
+.dhd-bar{background:#1d4ed8;padding:0 24px;display:flex;align-items:stretch;flex-wrap:wrap;}
+.dhd-bar-item{font-size:12px;font-weight:600;color:rgba(255,255,255,.75);padding:8px 14px;border-bottom:3px solid transparent;display:flex;align-items:center;gap:5px;}
+.dhd-bar-item.act{color:#fff;border-bottom-color:#fff;}
+.dhd-bar-div{width:1px;background:rgba(255,255,255,.2);margin:7px 0;}
+.dchip{padding:2px 8px;border-radius:11px;font-size:10px;font-weight:600;}
+.dc-g{background:rgba(22,163,74,.25);color:#86efac;}.dc-y{background:rgba(217,119,6,.25);color:#fde68a;}
+.dc-r{background:rgba(220,38,38,.25);color:#fca5a5;}.dc-b{background:rgba(59,130,246,.25);color:#93c5fd;}
+.dc-p{background:rgba(124,58,237,.25);color:#c4b5fd;}
+/* ── Tabs ── */
+.tab-bar{background:#fff;border-bottom:1px solid var(--border);display:flex;padding:0 20px;position:sticky;top:0;z-index:20;box-shadow:0 1px 3px rgba(0,0,0,.06);overflow-x:auto;}
+.tab{padding:10px 15px;border:none;background:none;font-size:12px;font-weight:600;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;transition:all .15s;white-space:nowrap;}
+.tab.act{color:#2563eb;border-bottom-color:#2563eb;}
+.tab:hover:not(.act){color:var(--text);}
+/* ── Panels ── */
+.panel{display:none;padding:14px 20px;max-width:1160px;margin:0 auto;}
+.panel.show{display:block;}
+/* ── Cards ── */
+.card{background:var(--card);border:1px solid var(--border);border-radius:9px;padding:12px;box-shadow:0 1px 2px rgba(0,0,0,.04);}
+.card2{background:#f9fafb;border:1px solid var(--border);border-radius:9px;padding:10px;}
+.sec{margin-bottom:14px;}
+.sec-hd{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:8px;margin-bottom:9px;}
+.sec-hd::after{content:'';flex:1;height:1px;background:var(--border);}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:9px;}
+.g21{display:grid;grid-template-columns:2fr 1fr;gap:9px;}
+.kpi{text-align:center;padding:11px 8px;}
+.kv{font-size:24px;font-weight:700;letter-spacing:-.5px;line-height:1.1;}
+.kl{font-size:11px;color:var(--muted);margin-top:3px;}
+.kd{font-size:10px;margin-top:2px;color:var(--muted2);}
+/* ── Progress bars ── */
+.pb{margin:4px 0;}.pb-row{display:flex;justify-content:space-between;font-size:11px;margin-bottom:2px;color:var(--muted);}
+.pb-track{background:#e5e7eb;border-radius:3px;height:5px;overflow:hidden;}
+.pb-fill{height:100%;border-radius:3px;}
+.f-g{background:var(--green);}.f-y{background:var(--yellow);}.f-r{background:var(--red);}.f-b{background:var(--blue);}.f-p{background:var(--purple);}
+/* ── Tables ── */
+table{width:100%;border-collapse:collapse;}
+th{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);text-align:left;padding:5px 8px;border-bottom:2px solid var(--border);white-space:nowrap;background:#f9fafb;}
+th.r,td.r{text-align:right;}th.c,td.c{text-align:center;}
+td{padding:5px 8px;border-bottom:1px solid #f3f4f6;font-size:12px;white-space:nowrap;color:var(--text);}
+tr:last-child td{border-bottom:none;}
+tr.hl td{background:#eff6ff;}tr.hl td:first-child{border-left:3px solid var(--blue);padding-left:6px;}
+tr.hl2 td{background:#fdf4ff;}tr.hl2 td:first-child{border-left:3px solid var(--purple);padding-left:6px;}
+tr:hover:not(.hl):not(.hl2) td{background:#f9fafb;}
+/* ── Tags ── */
+.t{display:inline-block;padding:2px 6px;border-radius:7px;font-size:10px;font-weight:700;}
+.tg{background:#dcfce7;color:#15803d;}.ty{background:#fef3c7;color:#b45309;}.tr{background:#fee2e2;color:#b91c1c;}
+.tb{background:#dbeafe;color:#1d4ed8;}.tp{background:#ede9fe;color:#6d28d9;}.to{background:#ffedd5;color:#c2410c;}
+.tm{background:#f3f4f6;color:var(--muted);}.tz5{background:#fce7f3;color:#be185d;}
+/* ── Text colors ── */
+.cg{color:var(--green);}.cy{color:var(--yellow);}.cr{color:var(--red);}.cb{color:var(--blue);}
+.cp{color:var(--purple);}.cm{color:var(--muted);}.co{color:var(--orange);}
+/* ── Tips ── */
+.tip{display:flex;gap:9px;padding:9px 12px;background:#f8faff;border-left:3px solid var(--blue);border-radius:0 7px 7px 0;margin-bottom:7px;line-height:1.6;font-size:12px;}
+.tip.warn{border-left-color:var(--yellow);background:#fffbeb;}
+.tip.ok{border-left-color:var(--green);background:#f0fdf4;}
+.tip.alert{border-left-color:var(--red);background:#fef2f2;}
+.tip-ico{font-size:14px;flex-shrink:0;padding-top:1px;}
+/* ── Note ── */
+.note{background:#f9fafb;border:1px solid var(--border);border-radius:6px;padding:7px 10px;font-size:11px;color:var(--muted);margin-top:7px;line-height:1.55;}
+/* ── Whoop sub-tabs ── */
+.wtab{padding:7px 14px;background:none;border:none;border-bottom:2px solid transparent;font-size:12px;font-weight:600;color:#6b7280;cursor:pointer;transition:all .15s;}
+.wtab.wact{color:#2563eb;border-bottom-color:#2563eb;background:#fff;}
+.wpanel{display:none;padding:12px;}
+.wpanel.wshow{display:block;}
+.wm{background:#f9fafb;border-radius:7px;padding:7px 9px;text-align:center;}
+.wml{font-size:10px;color:#6b7280;font-weight:600;text-transform:uppercase;letter-spacing:.07em;margin-bottom:2px;}
+.wmv{font-size:19px;font-weight:700;}
+.wms{font-size:10px;color:#9ca3af;margin-top:1px;}
+.wmc{font-size:11px;margin-top:1px;min-height:13px;}
+/* ── Sleep stage bar ── */
+.sbar{height:28px;border-radius:5px;overflow:hidden;display:flex;margin:7px 0 4px;}
+.sbseg{display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;overflow:hidden;white-space:nowrap;}
+/* ── Interval row styles ── */
+.int-warm td{background:#fafafa;color:#9ca3af;}
+.int-over td{background:#fdf4ff;}
+.int-under td{background:#eff6ff;}
+.int-z3 td{background:#f0fdf4;}
+.int-cool td{background:#fafafa;color:#9ca3af;}
+/* ── Macro bar ── */
+.macro-bar{display:flex;height:9px;border-radius:5px;overflow:hidden;margin:5px 0;}
+.mb-c{background:#f59e0b;}.mb-p{background:#3b82f6;}.mb-f{background:#a78bfa;}
+/* ── Charts ── */
+.ch{position:relative;}.ch180{height:175px;}.ch150{height:145px;}
+@media(max-width:720px){
+  .g4,.g3{grid-template-columns:1fr 1fr;}.g2,.g21{grid-template-columns:1fr;}
+  .dhd{gap:8px;padding:16px;}.ring-wrap svg{width:96px;height:96px;}
+}
+</style>
+</head>
+<body>
+
+<!-- ══ SVG Ring 深色 Header ══ -->
+<div class="dhd">
+  <!-- Avatar -->
+  <div class="ring-wrap">
+    <svg width="110" height="110" viewBox="0 0 110 110">
+      <circle cx="55" cy="55" r="44" fill="#374151"/>
+      <text x="55" y="63" text-anchor="middle" font-size="26" font-weight="800" fill="#e5e7eb">SL</text>
+    </svg>
+    <div style="font-size:11px;color:#9ca3af;margin-top:6px;font-weight:500;">Sherlock</div>
+    <div style="font-size:10px;color:#6b7280;margin-top:1px;">i146427 · FTP 266W</div>
+  </div>
+
+  <!-- Strain Ring -->
+  <div class="ring-wrap">
+    <svg width="110" height="110" viewBox="0 0 110 110">
+      <circle cx="55" cy="55" r="44" fill="none" stroke="#1e3a8a" stroke-width="10"/>
+      <!-- 17.6/21 = 83.8% → dashoffset = 276.5*(1-0.838) = 44.7 -->
+      <circle cx="55" cy="55" r="44" fill="none" stroke="#f97316" stroke-width="10"
+        stroke-dasharray="276.5" stroke-dashoffset="44.7"
+        stroke-linecap="round" transform="rotate(-90 55 55)"/>
+      <text x="55" y="53" text-anchor="middle" font-size="22" font-weight="700" fill="#fff">17.6</text>
+      <text x="55" y="69" text-anchor="middle" font-size="10" fill="#fdba74">Strain</text>
+    </svg>
+    <div class="ring-nav">
+      <div class="ring-nav-item act">Strain</div>
+    </div>
+  </div>
+
+  <!-- Recovery Ring -->
+  <div class="ring-wrap">
+    <svg width="110" height="110" viewBox="0 0 110 110">
+      <circle cx="55" cy="55" r="44" fill="none" stroke="#374151" stroke-width="10"/>
+      <!-- 43% → dashoffset = 276.5*(1-0.43) = 157.6 -->
+      <circle cx="55" cy="55" r="44" fill="none" stroke="#d97706" stroke-width="10"
+        stroke-dasharray="276.5" stroke-dashoffset="157.6"
+        stroke-linecap="round" transform="rotate(-90 55 55)"/>
+      <text x="55" y="53" text-anchor="middle" font-size="22" font-weight="700" fill="#fff">43%</text>
+      <text x="55" y="69" text-anchor="middle" font-size="10" fill="#fde68a">Recovery</text>
+    </svg>
+    <div class="ring-nav">
+      <div class="ring-nav-item act">Recovery</div>
+    </div>
+  </div>
+
+  <!-- Sleep Ring -->
+  <div class="ring-wrap">
+    <svg width="110" height="110" viewBox="0 0 110 110">
+      <circle cx="55" cy="55" r="44" fill="none" stroke="#374151" stroke-width="10"/>
+      <!-- 57% → dashoffset = 276.5*(1-0.57) = 118.9 -->
+      <circle cx="55" cy="55" r="44" fill="none" stroke="#fbbf24" stroke-width="10"
+        stroke-dasharray="276.5" stroke-dashoffset="118.9"
+        stroke-linecap="round" transform="rotate(-90 55 55)"/>
+      <text x="55" y="53" text-anchor="middle" font-size="22" font-weight="700" fill="#fff">57%</text>
+      <text x="55" y="69" text-anchor="middle" font-size="10" fill="#fde68a">Sleep</text>
+    </svg>
+    <div class="ring-nav">
+      <div class="ring-nav-item act">Sleep</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ 蓝色信息栏 ══ -->
+<div class="dhd-bar">
+  <div class="dhd-bar-item act">Day 17.6</div>
+  <div class="dhd-bar-div"></div>
+  <div class="dhd-bar-item act">🚴 20min O/U FTP</div>
+  <div class="dhd-bar-div"></div>
+  <div class="dhd-bar-item" style="gap:5px;flex-wrap:wrap;">
+    <span class="dchip dc-p">O/U FTP间歇 · TSS 116</span>
+    <span class="dchip dc-y">恢复43% · HRV 51ms↑</span>
+    <span class="dchip dc-r">睡眠负债 5.7h ⚠</span>
+    <span class="dchip dc-b">CTL 90 · TSB -9</span>
+    <span class="dchip dc-g">碳水亏缺163g</span>
+  </div>
+</div>
+
+<!-- ══ Tab 导航 ══ -->
+<div class="tab-bar">
+  <button class="tab act" onclick="switchTab(this,'p-assess')">📊 当日评估</button>
+  <button class="tab" onclick="switchTab(this,'p-train')">🚴 训练详情</button>
+  <button class="tab" onclick="switchTab(this,'p-nutri')">🍽 营养</button>
+  <button class="tab" onclick="switchTab(this,'p-week')">📅 本周</button>
+  <button class="tab" onclick="switchTab(this,'p-next')">💡 明日建议</button>
+</div>
+
+
+<!-- ══════════════ Panel 1: 当日评估 ══════════════ -->
+<div id="p-assess" class="panel show">
+
+  <!-- Whoop 卡片 -->
+  <div class="sec">
+    <div class="sec-hd">⌚ WHOOP 数据</div>
+    <div class="card" style="padding:0;overflow:hidden;">
+      <div style="display:flex;background:#f3f4f6;border-bottom:1px solid #e5e7eb;">
+        <button class="wtab wact" onclick="whoopTab(this,'wr_403')">💚 恢复指标</button>
+        <button class="wtab" onclick="whoopTab(this,'ws_403')">💤 睡眠分析</button>
+      </div>
+
+      <!-- 恢复指标 -->
+      <div id="wr_403" class="wpanel wshow">
+        <div style="display:grid;grid-template-columns:100px 1fr;gap:14px;align-items:start;">
+          <div style="text-align:center;">
+            <svg width="86" height="86" viewBox="0 0 86 86">
+              <circle cx="43" cy="43" r="38" fill="none" stroke="#e5e7eb" stroke-width="8"/>
+              <!-- 43% → dashoffset = 238.8*(1-0.43)=136.1 -->
+              <circle cx="43" cy="43" r="38" fill="none" stroke="#d97706" stroke-width="8"
+                stroke-dasharray="238.8" stroke-dashoffset="136.1"
+                stroke-linecap="round" transform="rotate(-90 43 43)"/>
+              <text x="43" y="41" text-anchor="middle" font-size="17" font-weight="700" fill="#111827">43%</text>
+              <text x="43" y="55" text-anchor="middle" font-size="9" fill="#6b7280">Recovery</text>
+            </svg>
+            <div style="margin-top:2px;">
+              <div style="font-size:9px;color:#6b7280;font-weight:600;text-transform:uppercase;letter-spacing:.05em;">Strain</div>
+              <div style="font-size:20px;font-weight:700;color:#f97316;line-height:1.1;">17.6</div>
+              <div style="font-size:9px;color:#9ca3af;">/ 21 max</div>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+            <div class="wm">
+              <div class="wml">HRV (RMSSD)</div>
+              <div class="wmv" style="color:#16a34a;">51 <span style="font-size:12px;">ms</span></div>
+              <div class="wmc" style="color:#16a34a;">↑5 vs 46ms</div>
+              <div class="wms">昨日 46ms</div>
+            </div>
+            <div class="wm">
+              <div class="wml">静息心率</div>
+              <div class="wmv" style="color:#374151;">58 <span style="font-size:12px;">bpm</span></div>
+              <div class="wmc" style="color:#d97706;">↑1 vs 57</div>
+              <div class="wms">基线 ~55 bpm</div>
+            </div>
+            <div class="wm">
+              <div class="wml">日间应变</div>
+              <div class="wmv" style="color:#f97316;">17.6</div>
+              <div class="wmc" style="color:#f97316;">All-Out级别</div>
+              <div class="wms">≥18 = 峰值</div>
+            </div>
+            <div class="wm">
+              <div class="wml">睡眠效率</div>
+              <div class="wmv" style="color:#16a34a;">96<span style="font-size:12px;">%</span></div>
+              <div class="wmc" style="color:#16a34a;">优秀</div>
+              <div class="wms">扰醒 5次↓</div>
+            </div>
+          </div>
+        </div>
+        <div style="background:#fef3c7;border:1px solid #fde68a;border-radius:6px;padding:8px 12px;margin-top:10px;font-size:11px;color:#b45309;line-height:1.6;">
+          ⚠ 睡眠负债 <strong>5h43m</strong>（需10h39m / 实际4h56m）· 恢复评分 43% 黄色区间 · 今日高强度训练后疲劳进一步累积
+        </div>
+      </div>
+
+      <!-- 睡眠分析 -->
+      <div id="ws_403" class="wpanel">
+        <div style="font-size:11px;font-weight:600;color:#374151;margin-bottom:4px;">睡眠阶段分布</div>
+        <div class="sbar">
+          <!-- SWS 37.5% / REM 16.6% / Light 45.9% / Awake 4.7% (of total bed time) -->
+          <div class="sbseg" style="width:35.6%;background:#3b82f6;color:#fff;">SWS 1h51m</div>
+          <div class="sbseg" style="width:15.8%;background:#8b5cf6;color:#fff;">REM 0h49m</div>
+          <div class="sbseg" style="width:43.9%;background:#93c5fd;color:#1e40af;">Light 2h16m</div>
+          <div class="sbseg" style="width:4.5%;background:#fca5a5;color:#991b1b;">0h14m</div>
+        </div>
+        <div style="display:flex;gap:12px;font-size:10px;color:#6b7280;flex-wrap:wrap;margin-bottom:10px;">
+          <span><span style="color:#3b82f6">■</span> 深睡 SWS 1h51m <strong style="color:#16a34a">37.5%↑↑</strong></span>
+          <span><span style="color:#8b5cf6">■</span> REM 0h49m 16.6%</span>
+          <span><span style="color:#93c5fd">■</span> 浅睡 2h16m</span>
+          <span><span style="color:#fca5a5">■</span> 清醒 0h14m</span>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;">
+          <div class="wm"><div class="wml">睡眠表现</div>
+            <div class="wmv" style="color:#d97706;">57<span style="font-size:12px;">%</span></div>
+            <div class="wms">/ 100</div></div>
+          <div class="wm"><div class="wml">实际睡眠</div>
+            <div class="wmv" style="font-size:16px;color:#374151;">4h56m</div>
+            <div class="wms">在床 5h10m</div></div>
+          <div class="wm"><div class="wml">睡眠负债</div>
+            <div class="wmv" style="font-size:16px;color:#dc2626;">-5h43m</div>
+            <div class="wms">需 10h39m</div></div>
+          <div class="wm"><div class="wml">睡眠效率</div>
+            <div class="wmv" style="font-size:16px;color:#16a34a;">96%</div>
+            <div class="wms">在床有效比</div></div>
+          <div class="wm"><div class="wml">呼吸频率</div>
+            <div class="wmv" style="font-size:16px;color:#374151;">14.2</div>
+            <div class="wms">rpm · 正常 12–20</div></div>
+          <div class="wm"><div class="wml">睡眠一致性</div>
+            <div class="wmv" style="font-size:16px;color:#16a34a;">94</div>
+            <div class="wms">扰醒 5次</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 当日点评 -->
+  <div class="sec">
+    <div class="sec-hd">🏋️ 今日点评</div>
+    <div class="card" style="border-left:4px solid var(--purple);padding:13px 15px;">
+      <div style="font-size:13px;font-weight:700;margin-bottom:8px;">20min O/U FTP 阈值间歇 + Z2 长块</div>
+      <p style="font-size:12px;line-height:1.8;color:#374151;margin-bottom:12px;">
+        在恢复评分仅 <strong style="color:#d97706">43%</strong>、睡眠负债累积 <strong style="color:#dc2626">5.7h</strong> 的条件下完成 <strong style="color:var(--purple)">O/U FTP 阈值间歇</strong>，TSS 116，IF 71%，属高强度课表。
+        OVER 段功率 252-253W（95% FTP）HR 达 152bpm，UNDER 段 233-237W 时 HR 已爬升至 161bpm，
+        说明心血管系统在疲劳状态下稳定输出。HRV 今日 <strong style="color:#16a34a">51ms（↑5ms）</strong>，
+        深度睡眠 SWS 37.5% 创近期高值，肌肉修复进程良好——但总睡眠时长严重不足制约了整体恢复。
+      </p>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;">
+        <div style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:7px;padding:10px;">
+          <div style="font-size:10px;color:var(--green);font-weight:700;text-transform:uppercase;margin-bottom:5px;">✅ 亮点</div>
+          <div style="font-size:11px;line-height:1.7;color:#374151;">
+            HRV 51ms ↑5ms，SWS深睡 37.5% 远超标准（15-20%），
+            肌肉修复信号强。O/U间歇功率稳定，OVER段无明显衰减。
+          </div>
+        </div>
+        <div style="background:#fffbeb;border:1px solid #fde68a;border-radius:7px;padding:10px;">
+          <div style="font-size:10px;color:var(--yellow);font-weight:700;text-transform:uppercase;margin-bottom:5px;">⚠ 关注</div>
+          <div style="font-size:11px;line-height:1.7;color:#374151;">
+            累计睡眠负债 <strong>5h43m</strong>，碳水亏缺 163g（消耗293g/摄入130g）。
+            ATL 99 已超 CTL 90，TSB -9，疲劳累积需警惕。
+          </div>
+        </div>
+        <div style="background:#fdf4ff;border:1px solid #e9d5ff;border-radius:7px;padding:10px;">
+          <div style="font-size:10px;color:var(--purple);font-weight:700;text-transform:uppercase;margin-bottom:5px;">📌 下一步</div>
+          <div style="font-size:11px;line-height:1.7;color:#374151;">
+            CTL 90（+7本周）进展优秀。明日强制 Z1 恢复骑 60min，
+            禁止任何间歇。22:00前入睡，目标 8h+，优先偿还睡眠负债。
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+
+<!-- ══════════════ Panel 2: 训练详情 ══════════════ -->
+<div id="p-train" class="panel">
+  <!-- 训练总览 KPI -->
+  <div class="sec">
+    <div class="sec-hd">今日训练总览</div>
+    <div class="g4">
+      <div class="card kpi"><div class="kv cb">2:17:46</div><div class="kl">骑行时长</div><div class="kd cm">06:21 上午开始</div></div>
+      <div class="card kpi"><div class="kv cp">189<span style="font-size:16px">W NP</span></div><div class="kl">标准化功率</div><div class="kd cm">AP 169W · VI 1.11</div></div>
+      <div class="card kpi"><div class="kv cy">116</div><div class="kl">TSS · 强度 71%</div><div class="kd cm">1400 kJ · 77.4km</div></div>
+      <div class="card kpi"><div class="kv cr">-9</div><div class="kl">TSB 状态值</div><div class="kd cm">CTL 90 · ATL 99</div></div>
+    </div>
+  </div>
+
+  <!-- 逐组分析 -->
+  <div class="sec">
+    <div class="sec-hd">逐组训练分析</div>
+    <div class="card" style="padding:0;overflow:hidden;">
+      <table>
+        <thead>
+          <tr>
+            <th>组别</th><th>历时</th>
+            <th class="r">AP<br><span style="font-weight:400;font-size:9px">W</span></th>
+            <th class="r">%FTP</th>
+            <th class="r">均HR<br><span style="font-weight:400;font-size:9px">bpm</span></th>
+            <th class="r">踏频<br><span style="font-weight:400;font-size:9px">rpm</span></th>
+            <th class="r">扭矩<br><span style="font-weight:400;font-size:9px">N·m</span></th>
+            <th class="r">解耦<br><span style="font-weight:400;font-size:9px">%</span></th>
+            <th class="c">区间</th>
+            <th class="c">评价</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- 热身 -->
+          <tr class="int-warm"><td><span class="cm">热身 1</span></td><td class="cm">3m13s</td><td class="r cm">76</td><td class="r cm">29%</td><td class="r cm">123</td><td class="r cm">75</td><td class="r cm">10</td><td class="r cm">—</td><td class="c"><span class="t tm">Z1</span></td><td class="c cm">热身</td></tr>
+          <tr class="int-warm"><td><span class="cm">热身 2</span></td><td class="cm">3m00s</td><td class="r cm">141</td><td class="r cm">53%</td><td class="r cm">128</td><td class="r cm">77</td><td class="r cm">17</td><td class="r cg">5.3%</td><td class="c"><span class="t tm">Z1</span></td><td class="c cm">渐进</td></tr>
+          <tr class="int-warm"><td><span class="cm">热身 3</span></td><td class="cm">3m00s</td><td class="r">158</td><td class="r">59%</td><td class="r cm">135</td><td class="r">81</td><td class="r">19</td><td class="r cg">-4.7%</td><td class="c"><span class="t tb">Z2</span></td><td class="c cm">激活</td></tr>
+          <tr class="int-warm"><td><span class="cm">过渡</span></td><td class="cm">3m05s</td><td class="r cm">119</td><td class="r cm">45%</td><td class="r cm">138</td><td class="r cm">78</td><td class="r cm">15</td><td class="r cm">—</td><td class="c"><span class="t tm">Z1</span></td><td class="c cm">—</td></tr>
+          <!-- OVER intervals -->
+          <tr class="hl2"><td><strong>OVER ×1</strong></td><td>2m00s</td><td class="r cp">253</td><td class="r">95%</td><td class="r">152</td><td class="r">83</td><td class="r">29</td><td class="r cy">16.0%</td><td class="c"><span class="t tp">Z4</span></td><td class="c"><span class="t tg">达标</span></td></tr>
+          <tr class="hl2"><td><strong>OVER ×2</strong></td><td>2m00s</td><td class="r cp">252</td><td class="r">95%</td><td class="r">158</td><td class="r">83</td><td class="r">29</td><td class="r cg">9.4%</td><td class="c"><span class="t tp">Z4</span></td><td class="c"><span class="t tg">稳定</span></td></tr>
+          <tr class="hl2"><td><strong>OVER ×3</strong></td><td>2m00s</td><td class="r cp">252</td><td class="r">95%</td><td class="r">161</td><td class="r">82</td><td class="r">29</td><td class="r cg">5.1%</td><td class="c"><span class="t tp">Z4</span></td><td class="c"><span class="t tg">稳定</span></td></tr>
+          <tr class="hl2"><td><strong>OVER ×4</strong></td><td>2m00s</td><td class="r cp">252</td><td class="r">95%</td><td class="r">163</td><td class="r">82</td><td class="r">29</td><td class="r cg">4.2%</td><td class="c"><span class="t tp">Z4</span></td><td class="c"><span class="t tg">⭐最稳</span></td></tr>
+          <!-- UNDER intervals -->
+          <tr class="hl"><td><strong>UNDER 5m×1</strong></td><td>5m00s</td><td class="r cb">237</td><td class="r">89%</td><td class="r">161</td><td class="r">82</td><td class="r">27</td><td class="r cg">2.8%</td><td class="c"><span class="t tp">Z3</span></td><td class="c"><span class="t tg">⭐优秀</span></td></tr>
+          <tr class="hl"><td><strong>UNDER 5m×2</strong></td><td>5m00s</td><td class="r cb">235</td><td class="r">88%</td><td class="r">163</td><td class="r">81</td><td class="r">27</td><td class="r cg">1.9%</td><td class="c"><span class="t tp">Z3</span></td><td class="c"><span class="t tg">⭐优秀</span></td></tr>
+          <tr class="hl"><td><strong>UNDER 3m×1</strong></td><td>3m00s</td><td class="r cb">234</td><td class="r">88%</td><td class="r">162</td><td class="r">81</td><td class="r">27</td><td class="r cg">3.1%</td><td class="c"><span class="t tp">Z3</span></td><td class="c"><span class="t tg">良好</span></td></tr>
+          <tr class="hl"><td><strong>UNDER 3m×2</strong></td><td>3m00s</td><td class="r cb">233</td><td class="r">88%</td><td class="r">164</td><td class="r">80</td><td class="r">27</td><td class="r cg">2.4%</td><td class="c"><span class="t tp">Z3</span></td><td class="c"><span class="t tg">良好</span></td></tr>
+          <!-- Z3 blocks -->
+          <tr class="int-z3"><td><strong>Z3 8m×1</strong></td><td>8m00s</td><td class="r cg">215</td><td class="r">81%</td><td class="r">163</td><td class="r">81</td><td class="r">25</td><td class="r cg">1.4%</td><td class="c"><span class="t tg">Z3</span></td><td class="c"><span class="t tg">⭐最佳</span></td></tr>
+          <tr class="int-z3"><td><strong>Z3 8m×2</strong></td><td>8m00s</td><td class="r cg">214</td><td class="r">80%</td><td class="r">164</td><td class="r">80</td><td class="r">25</td><td class="r cg">0.8%</td><td class="c"><span class="t tg">Z3</span></td><td class="c"><span class="t tg">⭐教科书</span></td></tr>
+          <!-- Recovery -->
+          <tr class="int-cool"><td><span class="cm">主动恢复×1</span></td><td class="cm">10m00s</td><td class="r cm">95</td><td class="r cm">36%</td><td class="r cm">143</td><td class="r cm">79</td><td class="r cm">11</td><td class="r cm">-5.2%</td><td class="c"><span class="t tm">Z1</span></td><td class="c cm">恢复</td></tr>
+          <tr class="int-cool"><td><span class="cm">主动恢复×2</span></td><td class="cm">10m00s</td><td class="r cm">95</td><td class="r cm">36%</td><td class="r cm">138</td><td class="r cm">78</td><td class="r cm">12</td><td class="r cm">-8.1%</td><td class="c"><span class="t tm">Z1</span></td><td class="c cm">恢复好</td></tr>
+          <!-- Z2 long block -->
+          <tr class="hl"><td><strong>Z2 长块</strong></td><td>52m35s</td><td class="r cb">174</td><td class="r">65%</td><td class="r">141</td><td class="r">81</td><td class="r">20</td><td class="r cg">3.2%</td><td class="c"><span class="t tb">Z2</span></td><td class="c"><span class="t tg">⭐高质量</span></td></tr>
+          <!-- Cool down -->
+          <tr class="int-cool"><td><span class="cm">放松</span></td><td class="cm">13m</td><td class="r cm">118</td><td class="r cm">44%</td><td class="r cm">131</td><td class="r cm">77</td><td class="r cm">15</td><td class="r cm">—</td><td class="c"><span class="t tm">Z1</span></td><td class="c cm">放松</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note">
+      💡 <strong>O/U解读：</strong>4组OVER（252W/95%FTP）功率完全达标，解耦率随组别从16%降至4.2%，说明心血管系统在高强度下逐渐稳定。
+      UNDER 5min段（235-237W）解耦仅 1.9-2.8%，阈值下区间控制优秀。
+      Z3 8min两组解耦 0.8-1.4%，本次训练最高质量组合。
+      52min Z2长块（174W）解耦 3.2%，长时间有氧基础稳固。
+      碳水摄入130g vs 消耗293g，亏缺163g，是后半程心率偏高的部分原因。
+    </div>
+  </div>
+
+  <!-- 图表 -->
+  <div class="sec">
+    <div class="sec-hd">功率 & 区间分布</div>
+    <div class="g2">
+      <div class="card">
+        <div style="font-size:11px;font-weight:600;color:var(--muted);margin-bottom:9px;">主要间歇 AP（W）</div>
+        <div class="ch ch180"><canvas id="chartPower"></canvas></div>
+      </div>
+      <div class="card">
+        <div style="font-size:11px;font-weight:600;color:var(--muted);margin-bottom:9px;">功率区间分布（时间占比）</div>
+        <div class="ch ch180"><canvas id="chartZone"></canvas></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════ Panel 3: 营养 ══════════════ -->
+<div id="p-nutri" class="panel">
+  <div class="sec">
+    <div class="sec-hd">训练中补给</div>
+    <div class="g2">
+      <div class="card">
+        <div style="font-size:12px;font-weight:700;color:var(--text);margin-bottom:12px;">🚴 骑行中补糖（2h17m）</div>
+        <div style="display:flex;flex-wrap:wrap;gap:7px;margin-bottom:12px;">
+          <span style="background:#f3f4f6;border:1px solid #e5e7eb;padding:5px 10px;border-radius:6px;font-size:11px;color:#374151;">⚡ 建议补糖 137g（60g/h）</span>
+          <span style="background:#fee2e2;border:1px solid #fecaca;padding:5px 10px;border-radius:6px;font-size:11px;color:#b91c1c;">⚠ 实际消耗 293g</span>
+          <span style="background:#fef3c7;border:1px solid #fde68a;padding:5px 10px;border-radius:6px;font-size:11px;color:#b45309;">❗实际摄入 130g · 亏缺 163g</span>
+        </div>
+        <div class="note">本次训练碳水缺口 163g（摄入/消耗 = 44%）。O/U FTP 属无氧介入训练，高强度OVER段依赖糖原，建议每小时补充 75-90g 碳水。下次训练：每45min一支能量胶（25g）+ 功能饮料（50g/瓶），全程可覆盖 170-200g。</div>
+      </div>
+      <div class="card">
+        <div style="font-size:12px;font-weight:700;color:var(--text);margin-bottom:12px;">📊 今日全日宏量目标（65.4kg 训练日）</div>
+        <div style="font-size:12px;line-height:2.1;color:#374151;">
+          <div style="display:flex;justify-content:space-between;"><span>🍚 碳水（训练日 6g/kg）</span><span class="cb"><strong>392g</strong></span></div>
+          <div style="display:flex;justify-content:space-between;"><span>🥩 蛋白质（1.8g/kg）</span><span class="cg"><strong>118g</strong></span></div>
+          <div style="display:flex;justify-content:space-between;"><span>🥑 脂肪（1.2g/kg）</span><span class="cp"><strong>78g</strong></span></div>
+          <div style="display:flex;justify-content:space-between;border-top:1px solid #e5e7eb;margin-top:4px;padding-top:4px;"><span>🔥 总热量</span><span><strong>2742 kcal</strong></span></div>
+        </div>
+        <div class="macro-bar" style="margin-top:10px;">
+          <div class="mb-c" style="width:57%"></div>
+          <div class="mb-p" style="width:17%"></div>
+          <div class="mb-f" style="width:26%"></div>
+        </div>
+        <div style="display:flex;gap:12px;font-size:10px;color:var(--muted);margin-top:4px;">
+          <span>🟡 碳水 57%</span><span>🔵 蛋白 17%</span><span>🟣 脂肪 26%</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════ Panel 4: 本周 ══════════════ -->
+<div id="p-week" class="panel">
+  <div class="sec">
+    <div class="sec-hd">本周训练进度（Week 14）</div>
+    <div class="card" style="padding:0;overflow:hidden;">
+      <table>
+        <thead><tr>
+          <th>日期</th><th>课表</th><th>活动</th>
+          <th class="r">AP/NP</th><th class="r">TSS</th><th class="c">完成度</th>
+          <th class="r">Recovery</th><th class="r">HRV</th>
+        </tr></thead>
+        <tbody>
+          <tr><td class="cm">周一 3/30</td><td>力量与核心</td><td class="cm">计划未完成</td><td class="r cm">—</td><td class="r cm">—</td><td class="c"><span class="t tm">休息</span></td><td class="r cm">—</td><td class="r cm">—</td></tr>
+          <tr><td class="cm">周二 3/31</td><td>AE2: Aerobic Threshold</td><td class="cm">Zwift 2h30m</td><td class="r cm">176W</td><td class="r cm">110</td><td class="c"><span class="t ty">89%</span></td><td class="r cg">65%</td><td class="r cm">54ms</td></tr>
+          <tr><td class="cm">周三 4/1</td><td>Surge / Counter-Surge</td><td class="cm">Zwift 2h30m</td><td class="r cm">185W</td><td class="r cm">121</td><td class="c"><span class="t ty">98%</span></td><td class="r cy">56%</td><td class="r cm">52ms</td></tr>
+          <tr><td class="cm">周四 4/2</td><td>AE2: AeT w/ Z3 climbs</td><td class="cm">Zwift 2h25m</td><td class="r cm">188W</td><td class="r cm">121</td><td class="c"><span class="t ty">80%</span></td><td class="r cy">61%</td><td class="r cm">46ms</td></tr>
+          <tr class="hl"><td><strong>周五 4/3 今</strong></td><td>20min O/U FTP</td><td><strong>Zwift 2h17m</strong></td><td class="r cp"><strong>169/189W</strong></td><td class="r cy"><strong>116</strong></td><td class="c"><span class="t ty">57%</span></td><td class="r cy"><strong>43%</strong></td><td class="r cb"><strong>51ms↑</strong></td></tr>
+          <tr><td class="cm">周六 4/4</td><td style="color:var(--muted)">建议恢复日</td><td class="cm">Z1 骑行 60-90min</td><td class="r cm">—</td><td class="r cm">~30</td><td class="c"><span class="t tm">待定</span></td><td class="r cm">—</td><td class="r cm">—</td></tr>
+          <tr><td class="cm">周日 4/5</td><td style="color:var(--muted)">待定</td><td class="cm">视恢复而定</td><td class="r cm">—</td><td class="r cm">—</td><td class="c"><span class="t tm">待定</span></td><td class="r cm">—</td><td class="r cm">—</td></tr>
+        </tbody>
+      </table>
+      <div style="padding:12px;background:#f9fafb;border-top:1px solid #e5e7eb;">
+        <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:10px;">本周累计（含今日）</div>
+        <div class="pb"><div class="pb-row"><span>训练时长</span><span class="cy">9h44m / 11h39m = <strong>83%</strong></span></div><div class="pb-track"><div class="pb-fill f-y" style="width:83%"></div></div></div>
+        <div class="pb"><div class="pb-row"><span>训练负荷 TSS</span><span class="cy">468 / 603 = <strong>77%</strong></span></div><div class="pb-track"><div class="pb-fill f-y" style="width:77%"></div></div></div>
+        <div class="pb"><div class="pb-row"><span>CTL 进展</span><span class="cg">83 → <strong>90（+7）</strong></span></div><div class="pb-track"><div class="pb-fill f-g" style="width:90%"></div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════ Panel 5: 明日建议 ══════════════ -->
+<div id="p-next" class="panel">
+  <div class="sec">
+    <div class="sec-hd">智能建议</div>
+    <div class="tip alert" style="margin-bottom:8px;">
+      <div class="tip-ico">🔴</div>
+      <div><strong>明日必须休息或 Z1 恢复骑</strong> — TSB -9、ATL 99（高于CTL 90）、今日再叠加 TSS 116，疲劳已进入高风险区间。继续高强度训练会直接损害 CTL 提升效率，并增加受伤概率。建议 Z1 骑行 60-90min（功率 &lt;55% FTP = &lt;146W）。</div>
+    </div>
+    <div class="tip alert" style="margin-bottom:8px;">
+      <div class="tip-ico">😴</div>
+      <div><strong>睡眠是最紧迫的恢复工具</strong> — 累计负债 5h43m，连续多日 4-5h 睡眠严重压制恢复效率。今晚目标 <strong>22:00 入睡，明晨自然醒</strong>。如可能，明日午间再补 20-30min。补充镁 300mg（睡前）+ 色氨酸食物（火鸡/南瓜子）可提升深睡质量。</div>
+    </div>
+    <div class="tip warn" style="margin-bottom:8px;">
+      <div class="tip-ico">⚡</div>
+      <div><strong>补糖策略优化</strong> — 本次亏缺 163g，建议下次 O/U FTP 训练补糖计划：出发前 60min 香蕉 1根 + 燕麦 50g；骑行第 40/80/120min 各 1 支能量胶（25g）；水壶预混电解质 + 麦芽糊精 50g/瓶，全程两瓶，总摄入可达 175-200g。</div>
+    </div>
+    <div class="tip ok" style="margin-bottom:8px;">
+      <div class="tip-ico">📈</div>
+      <div><strong>本周 CTL 进展优秀</strong> — CTL 83→90（+7），已接近铁三赛季备赛目标。Z3/Z4 间歇质量持续稳定（解耦 &lt;5%），有氧基础扎实。建议下周在恢复充分后安排 1次 LT1 4×20min 验证阈值，而非增加强度频次。</div>
+    </div>
+    <div class="tip" style="margin-bottom:0;">
+      <div class="tip-ico">🎯</div>
+      <div><strong>铁三赛季准备进度</strong> — 当前有氧基础（CTL 90）已进入中高水平，骑行效率指标良好。建议 2 周后在恢复值（TSB）回到 +0 至 +5 时，安排一次综合评估（20min FTP 测验），为 Q2 训练计划提供最新数据支撑。</div>
+    </div>
+  </div>
+</div>
+
+<div style="padding:8px 24px 16px;font-size:11px;color:var(--muted2);text-align:center;">
+  训练日报 · 2026-04-03 · Sherlock i146427 · 数据来源：Whoop + Intervals.icu
+</div>
+
+<script>
+function switchTab(btn, id) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('act'));
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('show'));
+  btn.classList.add('act');
+  document.getElementById(id).classList.add('show');
+  if (id === 'p-train' && !window._chartsDone) { initCharts(); window._chartsDone = true; }
+}
+function whoopTab(btn, panelId) {
+  var tabs = btn.parentNode.querySelectorAll('.wtab');
+  var panels = btn.parentNode.parentNode.querySelectorAll('.wpanel');
+  tabs.forEach(t => t.classList.remove('wact'));
+  panels.forEach(p => p.classList.remove('wshow'));
+  btn.classList.add('wact');
+  document.getElementById(panelId).classList.add('wshow');
+}
+
+function initCharts() {
+  // 间歇功率对比图
+  new Chart(document.getElementById('chartPower'), {
+    type: 'bar',
+    data: {
+      labels: ['OVER×1','OVER×2','OVER×3','OVER×4','UNDER5×1','UNDER5×2','UNDER3×1','UNDER3×2','Z3-8m×1','Z3-8m×2','Z2长块'],
+      datasets: [{
+        label: 'AP (W)',
+        data: [253, 252, 252, 252, 237, 235, 234, 233, 215, 214, 174],
+        backgroundColor: [
+          '#ede9fe','#ede9fe','#ede9fe','#ede9fe',
+          '#dbeafe','#dbeafe','#dbeafe','#dbeafe',
+          '#dcfce7','#dcfce7',
+          '#fef9c3'
+        ],
+        borderColor: [
+          '#7c3aed','#7c3aed','#7c3aed','#7c3aed',
+          '#2563eb','#2563eb','#2563eb','#2563eb',
+          '#16a34a','#16a34a',
+          '#ca8a04'
+        ],
+        borderWidth: 2, borderRadius: 5
+      }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: {
+        y: { min: 160, max: 270,
+          grid: { color: '#f3f4f6' },
+          ticks: { color: '#6b7280', font: { size: 10 } }
+        },
+        x: { grid: { display: false }, ticks: { color: '#6b7280', font: { size: 9 }, maxRotation: 35 } }
+      }
+    }
+  });
+
+  // 区间时间分布
+  new Chart(document.getElementById('chartZone'), {
+    type: 'doughnut',
+    data: {
+      labels: ['Z1 热身/恢复', 'Z2 有氧', 'Z3 LT区间', 'Z4 阈值OVER'],
+      datasets: [{
+        data: [38, 47, 9, 6],
+        backgroundColor: ['#e5e7eb', '#93c5fd', '#a78bfa', '#f9a8d4'],
+        borderWidth: 2, borderColor: '#fff'
+      }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: {
+        legend: { position: 'right', labels: { font: { size: 11 }, color: '#374151', boxWidth: 12 } }
+      },
+      cutout: '58%'
+    }
+  });
+}
+</script>
+</body>
+</html>
